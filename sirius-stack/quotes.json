@@ -1,0 +1,51 @@
+{
+  "goodMove": [
+    "nice one ✦",
+    "ooh smart",
+    "you got it",
+    "yes yes yes",
+    "look at you go"
+  ],
+  "badMove": [
+    "nope, not there",
+    "nice try though",
+    "the cards disagree",
+    "lol no",
+    "the cosmos rejects this"
+  ],
+  "scoreZero": [
+    "bro. zero.",
+    "the void stares back",
+    "even the stars are judging",
+    "rock bottom looks good on you",
+    "have you tried... not losing?"
+  ],
+  "scoreUp": [
+    "+points, legend",
+    "the cosmos smiles",
+    "stack it up!",
+    "yes! keep going",
+    "ok ok you got this"
+  ],
+  "scoreDown": [
+    "oof, that hurt",
+    "minus points hurts different",
+    "the stars wept",
+    "rip your score",
+    "it do be like that"
+  ],
+  "win": [
+    "you actually won. incredible.",
+    "the cosmos bows to you ✦",
+    "ok legend confirmed",
+    "sirius-ly impressive",
+    "the stars aligned. literally."
+  ],
+  "lose": [
+    "the deck has beaten you today",
+    "no moves left. pour one out.",
+    "the cosmos had other plans",
+    "cards win this round",
+    "maybe tomorrow, champ"
+  ]
+}

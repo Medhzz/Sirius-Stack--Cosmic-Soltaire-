@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sirius Stack</title>
+  <link rel="stylesheet" href="style.css" />
+  <audio id="bgm" src="bgm.mp3" loop></audio>
+</head>
+<body>
+
+<!-- SCREEN 1: HOME  -->
+<div id="screen-home">
+  <h1>✦ SIRIUS STACK</h1>
+  <p class="sub">a little cosmic solitaire</p>
+  <div class="home-btns">
+    <button onclick="showScreen('screen-levels')">Play</button>
+    <button onclick="showScreen('screen-rules')">How to Play</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: HOW TO PLAY-->
+<div id="screen-rules" class="hidden">
+  <h2>How to Play</h2>
+  <ul>
+    <li>Click the <b>deck</b> to flip a card to waste.</li>
+    <li>Drag cards onto columns — alternating colour, descending rank.</li>
+    <li>Only a <b>King</b> can start an empty column.</li>
+    <li>Build all 4 foundations <b>Ace → King</b> (same suit) to win.</li>
+  </ul>
+  <button onclick="showScreen('screen-home')">← Back</button>
+</div>
+
+<!-- SCREEN 3: LEVEL SELECT -->
+<div id="screen-levels" class="hidden">
+  <h2>Choose Level</h2>
+  <div class="level-btns">
+    <button onclick="startGame()">Easy</button>
+    <button class="soon" disabled>Medium<br><small>coming soon</small></button>
+    <button class="soon" disabled>Hard<br><small>coming soon</small></button>
+  </div>
+  <button class="back-btn" onclick="showScreen('screen-home')">← Back</button>
+</div>
+
+<!-- SCREEN 4: GAME-->
+<div id="screen-game" class="hidden">
+
+  <!-- top bar -->
+ <div id="topbar">
+  <span id="logo-small" onclick="showScreen('screen-home')">✦ Sirius Stack</span>
+  <div class="hud-stats">
+    <span>Score: <b id="score">0</b></span>
+    <span>Moves: <b id="moves">0</b></span>
+    <span id="timer-display">0:00</span>
+  </div>
+  <div class="hud-spacer"></div>
+  <div class="topbar-btns">
+    <button class="small-btn" onclick="undoMove()">↩ Undo</button>
+<button class="small-btn" onclick="startGame()">↺ Restart</button>
+  </div>
+</div>
+
+  <!-- quote bar -->
+  <div id="quote-bar"></div>
+
+  <!-- top zone: stock + waste + gap + foundations -->
+  <div id="top-zone">
+    <div class="zone-group">
+      <div class="zone-label">Nebula</div>
+      <div class="slot" id="stock"></div>
+    </div>
+    <div class="zone-group">
+      <div class="zone-label">Orbit</div>
+      <div class="slot" id="waste"></div>
+    </div>
+    <div class="flex-gap"></div>
+    <div class="zone-group">
+      <div class="zone-label">Vega ♥</div>
+      <div class="slot found" id="f0" data-fi="0"></div>
+    </div>
+    <div class="zone-group">
+      <div class="zone-label">Altair ♦</div>
+      <div class="slot found" id="f1" data-fi="1"></div>
+    </div>
+    <div class="zone-group">
+      <div class="zone-label">Deneb ♣</div>
+      <div class="slot found" id="f2" data-fi="2"></div>
+    </div>
+    <div class="zone-group">
+      <div class="zone-label">Sirius ♠</div>
+      <div class="slot found" id="f3" data-fi="3"></div>
+    </div>
+  </div>
+
+  <!-- tableau columns -->
+  <div id="tableau">
+    <div class="col" id="col-0"></div>
+    <div class="col" id="col-1"></div>
+    <div class="col" id="col-2"></div>
+    <div class="col" id="col-3"></div>
+    <div class="col" id="col-4"></div>
+    <div class="col" id="col-5"></div>
+    <div class="col" id="col-6"></div>
+  </div>
+
+</div>
+
+<!-- SCREEN 5: WIN  -->
+<div id="screen-win" class="hidden">
+  <h2>✦ You Win! ✦</h2>
+  <p id="win-quote"></p>
+  <p id="win-stats"></p>
+  <button onclick="startGame()">Play Again</button>
+  <button onclick="showScreen('screen-home')">Home</button>
+</div>
+
+<!-- floating card that follows mouse while dragging -->
+<div id="drag-ghost"></div>
+
+<!-- tiny toast -->
+<div id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
